@@ -1,0 +1,168 @@
+/* --- Base Styles (for Desktop/Laptop) --- */
+body {
+    background-color: darkkhaki;
+    /* Using flexbox to center the main container, which is more reliable than fixed padding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container span {
+    position: absolute;
+    width: 29px;
+    height: 6px;
+    background-color: rgb(100, 97, 97);
+    border-radius: 5px;
+    /* Origin is half the container's width (300px / 2 = 150px) + a small offset */
+    transform-origin: 155px center; 
+    transform: scale(2.2) rotate(calc(var(--i) * (360deg / 26)));
+    animation: animateblink 3s linear infinite;
+    animation-delay: calc(var(--i) * (3s / 26));
+}
+
+@keyframes animateblink {
+    0% {
+        background: rgb(223, 161, 5);
+    }
+    25% {
+        background: rgb(126, 118, 118);
+    }
+}
+
+.child {
+    /* Improved centering method */
+    position: absolute;
+    top: 50%;
+    left: 95%;
+    transform: translate(-50%, -50%);
+    
+    border-radius: 10px;
+    background-color: rgba(219, 205, 141, 0.932);
+    text-align: center;
+    height: 330px;
+    width: 390px;
+    padding: 10px;
+    box-shadow: 1px 2px 15.54px rgb(37, 25, 25);
+   
+    line-height: 2; 
+}
+
+#a1 {
+    font-weight: 800;
+    font-size: xx-large;
+    font-style: oblique;
+    color: rgb(247, 178, 5);
+    /* Added margin for spacing */
+    display: block;
+    margin-bottom: 10px;
+}
+
+#from, #to {
+    text-align: center;
+    font-size: x-large;
+    border-radius: 5px;
+    border: 3px solid rgb(211, 173, 77);
+    vertical-align: middle;
+}
+
+#a2 {
+    font-size: x-large;
+    margin: 0 15px;
+}
+
+#a3 {
+    height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    background-color: rgb(211, 173, 77);
+    font-size: x-large;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#a3:hover {
+    background-color: rgb(223, 221, 116);
+}
+
+#result {
+    font-size: x-large;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin-top: 15px;
+}
+
+#amt {
+    border-radius: 5px;
+    padding-left: 10px;
+    vertical-align: middle;
+}
+
+
+/* --- Media Query for Mobile Devices --- */
+/* This applies only when the screen width is 768px or less */
+
+@media (max-width: 768px) {
+    body {
+        /* Reset body padding for mobile */
+        padding: 20px;
+    }
+
+    #container {
+        /* Make the container smaller for mobile */
+        width: 250px;
+        height: 250px;
+    }
+
+    #container span {
+        /* Adjust the transform-origin to match the new container size (250px / 2 = 125px) */
+        transform-origin: 125px center;
+    }
+
+    .child {
+        /* Make the form box smaller and adjust line-height */
+        width: 280px;
+        height: 280px;
+        line-height: 1.8;
+        padding: 5px;
+    }
+
+    #a1 {
+        font-size: x-large;
+    }
+
+    #amt {
+        width: 140px;
+        height: 25px;
+        font-size: large;
+    }
+
+    #from, #to {
+        width: 75px;
+        height: 25px;
+        font-size: large;
+    }
+
+    #a2 {
+        font-size: large;
+    }
+    
+    #a3 {
+        font-size: large;
+    }
+
+    #result {
+        font-size: large;
+    }
+}
